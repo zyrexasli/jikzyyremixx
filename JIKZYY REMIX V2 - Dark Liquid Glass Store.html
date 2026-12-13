@@ -1,0 +1,1320 @@
+<!DOCTYPE html>
+<html lang="id" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JIKZYY REMIX V2 — Digital Creative & Audio Store</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Space Grotesk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: '#050408',
+                        void: '#09070F',
+                        neon: {
+                            DEFAULT: '#8B5CF6',
+                            bright: '#A855F7',
+                            glow: '#C084FC',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Base Pitch-Black Obsidian Canvas */
+        body {
+            background-color: #050408;
+            color: #F3E8FF;
+            overflow-x: hidden;
+        }
+
+        /* Realistic Liquid Glass Panels & Specular Highlights */
+        .liquid-glass {
+            background: linear-gradient(
+                145deg,
+                rgba(24, 16, 44, 0.58) 0%,
+                rgba(11, 8, 22, 0.72) 100%
+            );
+            backdrop-filter: blur(22px) saturate(185%);
+            -webkit-backdrop-filter: blur(22px) saturate(185%);
+            border: 1px solid rgba(192, 132, 252, 0.22);
+            box-shadow:
+                0 14px 38px -8px rgba(0, 0, 0, 0.85),
+                0 0 24px -4px rgba(139, 92, 246, 0.22),
+                inset 0 1px 0 0 rgba(255, 255, 255, 0.22),
+                inset 0 -1px 0 0 rgba(168, 85, 247, 0.14);
+        }
+
+        .liquid-glass-card {
+            background: linear-gradient(
+                160deg,
+                rgba(30, 20, 56, 0.55) 0%,
+                rgba(10, 7, 18, 0.82) 100%
+            );
+            backdrop-filter: blur(24px) saturate(190%);
+            -webkit-backdrop-filter: blur(24px) saturate(190%);
+            border: 1px solid rgba(192, 132, 252, 0.24);
+            box-shadow:
+                0 16px 40px -10px rgba(0, 0, 0, 0.9),
+                0 0 26px -6px rgba(139, 92, 246, 0.24),
+                inset 0 1px 1px 0 rgba(255, 255, 255, 0.24),
+                inset 1px 0 0 0 rgba(255, 255, 255, 0.08);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                        border-color 0.35s ease,
+                        box-shadow 0.35s ease;
+        }
+
+        .liquid-glass-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(192, 132, 252, 0.55);
+            box-shadow:
+                0 22px 48px -10px rgba(0, 0, 0, 0.95),
+                0 0 38px -2px rgba(168, 85, 247, 0.45),
+                inset 0 1px 1px 0 rgba(255, 255, 255, 0.35);
+        }
+
+        .liquid-glass-pill {
+            background: rgba(20, 14, 38, 0.62);
+            backdrop-filter: blur(16px) saturate(170%);
+            -webkit-backdrop-filter: blur(16px) saturate(170%);
+            border: 1px solid rgba(192, 132, 252, 0.22);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+        }
+
+        .liquid-glass-modal {
+            background: linear-gradient(
+                155deg,
+                rgba(22, 15, 42, 0.82) 0%,
+                rgba(9, 7, 15, 0.92) 100%
+            );
+            backdrop-filter: blur(28px) saturate(200%);
+            -webkit-backdrop-filter: blur(28px) saturate(200%);
+            border: 1px solid rgba(192, 132, 252, 0.32);
+            box-shadow:
+                0 25px 60px -12px rgba(0, 0, 0, 0.95),
+                0 0 45px -4px rgba(139, 92, 246, 0.38),
+                inset 0 1px 1px 0 rgba(255, 255, 255, 0.26);
+        }
+
+        /* Neon Purple Glow Buttons & Text */
+        .neon-purple-btn {
+            background: linear-gradient(135deg, #8B5CF6 0%, #A855F7 50%, #7C3AED 100%);
+            box-shadow:
+                0 8px 24px -4px rgba(168, 85, 247, 0.55),
+                inset 0 1px 0 rgba(255, 255, 255, 0.32);
+            transition: all 0.25s ease;
+        }
+        .neon-purple-btn:hover {
+            box-shadow:
+                0 12px 32px -2px rgba(192, 132, 252, 0.72),
+                inset 0 1px 0 rgba(255, 255, 255, 0.45);
+            filter: brightness(1.08);
+        }
+
+        .text-neon-glow {
+            text-shadow: 0 0 24px rgba(168, 85, 247, 0.55);
+        }
+
+        /* Hide horizontal scrollbar */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Pure CSS Decorative Equalizer Bars (No Audio) */
+        @keyframes eqWave {
+            0%, 100% { transform: scaleY(0.45); opacity: 0.75; }
+            50% { transform: scaleY(1.05); opacity: 1; }
+        }
+        .eq-bar {
+            transform-origin: bottom;
+            animation: eqWave 2s ease-in-out infinite;
+        }
+
+        /* Subtle Ambient Orb Float */
+        @keyframes floatGlow {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(12px, -14px) scale(1.06); }
+        }
+        .ambient-orb {
+            animation: floatGlow 9s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="bg-[#050408] text-purple-50 font-sans antialiased pb-24 md:pb-12 relative selection:bg-[#A855F7] selection:text-white">
+
+    <!-- AMBIENT PITCH-BLACK & PURPLE NEON BACKGROUND ORBS -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+        <div class="ambient-orb absolute -top-28 -left-24 w-96 h-96 rounded-full bg-[#7C3AED]/20 blur-[120px]"></div>
+        <div class="ambient-orb absolute top-1/3 -right-28 w-[28rem] h-[28rem] rounded-full bg-[#9333EA]/18 blur-[130px]" style="animation-delay: 2.5s"></div>
+        <div class="ambient-orb absolute bottom-10 left-1/4 w-80 h-80 rounded-full bg-[#8B5CF6]/15 blur-[110px]" style="animation-delay: 5s"></div>
+    </div>
+
+    <!-- STICKY TOP HEADER (LIQUID GLASS) -->
+    <header class="fixed top-0 left-0 right-0 z-40 liquid-glass border-x-0 border-t-0">
+        <div class="max-w-6xl mx-auto px-3.5 sm:px-6 h-16 flex items-center justify-between gap-3 sm:gap-5">
+            <!-- Brand Logo + Name -->
+            <a href="#beranda" class="flex items-center gap-2.5 shrink-0 group">
+                <div class="relative w-10 h-10 rounded-xl p-[1.5px] bg-gradient-to-br from-[#C084FC] via-[#8B5CF6] to-purple-900/40 shadow-[0_0_18px_rgba(168,85,247,0.45)] group-hover:scale-105 transition">
+                    <div class="w-full h-full rounded-[10px] bg-[#09070F] overflow-hidden flex items-center justify-center">
+                        <img
+                            src="https://cdn.zass.in/Gt4MrVdci8.jpg"
+                            alt="Logo JIKZYY REMIX"
+                            class="w-full h-full object-cover"
+                            onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                        >
+                        <div class="hidden w-full h-full flex items-center justify-center text-[#C084FC]">
+                            <i data-lucide="disc-3" class="w-5 h-5"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="leading-none">
+                    <div class="flex items-center gap-1 font-display">
+                        <span class="font-extrabold text-white text-sm sm:text-lg tracking-tight">JIKZYY</span>
+                        <span class="font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-[#C084FC] to-[#8B5CF6] text-sm sm:text-lg tracking-tight">REMIX</span>
+                    </div>
+                    <span class="block text-[9px] sm:text-[10px] font-semibold tracking-[0.18em] text-purple-300/75 uppercase mt-0.5">Store V2</span>
+                </div>
+            </a>
+
+            <!-- Real-time Search Input (Liquid Glass) -->
+            <div class="flex-1 max-w-xl relative">
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Cari FLM project, inisial remix, paid design..."
+                    class="w-full h-9 sm:h-10 pl-3.5 pr-11 rounded-xl bg-white/[0.06] border border-purple-400/25 text-xs sm:text-sm text-white placeholder-purple-200/45 focus:outline-none focus:border-[#C084FC] focus:bg-white/[0.1] focus:shadow-[0_0_18px_rgba(168,85,247,0.3)] transition"
+                >
+                <button id="clearSearchBtn" type="button" class="hidden absolute right-8 top-1/2 -translate-y-1/2 text-purple-300/70 hover:text-white p-1" aria-label="Hapus pencarian">
+                    <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                </button>
+                <span class="absolute right-3 top-1/2 -translate-y-1/2 text-[#C084FC] pointer-events-none">
+                    <i data-lucide="search" class="w-4 h-4"></i>
+                </span>
+            </div>
+
+            <!-- Cart Icon Badge -->
+            <button onclick="openCartDrawer()" class="relative p-2.5 rounded-xl liquid-glass-pill text-purple-100 hover:text-white hover:border-[#C084FC]/60 transition shrink-0" aria-label="Keranjang Belanja">
+                <i data-lucide="shopping-cart" class="w-5 h-5"></i>
+                <span id="headerCartBadge" class="absolute -top-1 -right-1 min-w-[20px] h-5 px-1 rounded-full bg-gradient-to-r from-[#A855F7] to-[#7C3AED] text-white text-[11px] font-extrabold flex items-center justify-center shadow-[0_0_12px_rgba(168,85,247,0.8)] border border-white/30">
+                    0
+                </span>
+            </button>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main id="beranda" class="pt-16 relative z-10">
+
+        <!-- HERO SECTION -->
+        <section class="relative overflow-hidden border-b border-purple-500/15">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 py-9 sm:py-14 lg:py-16">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+
+                    <!-- Left Column: Copywriting & CTA -->
+                    <div class="lg:col-span-7 space-y-5">
+                        <div class="inline-flex items-center gap-2 liquid-glass-pill text-[#C084FC] text-[11px] sm:text-xs font-extrabold tracking-widest px-3.5 py-1.5 rounded-full shadow-[0_0_20px_rgba(139,92,246,0.3)]">
+                            <span class="w-2 h-2 rounded-full bg-[#A855F7] shadow-[0_0_10px_#C084FC]"></span>
+                            <span>#1 DIGITAL CREATIVE & AUDIO STORE</span>
+                        </div>
+
+                        <h1 class="font-display text-3xl sm:text-4xl lg:text-[3.1rem] font-extrabold tracking-tight leading-[1.12] text-white">
+                            PRODUKSI AUDIO & <br>
+                            <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#C084FC] via-[#A855F7] to-[#8B5CF6] text-neon-glow">
+                                VISUAL PROFESIONAL
+                            </span>
+                        </h1>
+
+                        <p class="text-purple-100/75 text-xs sm:text-base leading-relaxed max-w-xl">
+                            Tingkatkan kualitas karya musik dan identitas kreator Anda. Tersedia file mentahan FLM Project siap olah, pembuatan voice tag Inisial Remix jernih, hingga Paid Design eksklusif dengan pengerjaan cepat dan revisi terarah.
+                        </p>
+
+                        <!-- Action Buttons -->
+                        <div class="flex flex-wrap items-center gap-3 pt-1">
+                            <a href="#katalog" class="flex-1 sm:flex-none text-center neon-purple-btn text-white font-bold text-xs sm:text-sm px-6 py-3.5 rounded-xl active:scale-95">
+                                Lihat Semua Etalase
+                            </a>
+                            <button onclick="openConsultWA()" class="flex-1 sm:flex-none text-center liquid-glass-pill hover:border-[#C084FC]/60 text-white font-bold text-xs sm:text-sm px-6 py-3.5 rounded-xl transition active:scale-95 flex items-center justify-center gap-2">
+                                <i data-lucide="message-circle" class="w-4 h-4 text-[#C084FC]"></i>
+                                <span>Konsultasi WhatsApp</span>
+                            </button>
+                        </div>
+
+                        <!-- 3 Permanent Value Highlights (No "terjual" / temporary promo stats) -->
+                        <div class="grid grid-cols-3 gap-3 pt-3 max-w-lg">
+                            <div class="liquid-glass-pill rounded-xl p-3">
+                                <div class="text-xs sm:text-sm font-extrabold text-[#C084FC]">3 Etalase Utama</div>
+                                <div class="text-[11px] text-purple-200/65 mt-0.5">Audio & Desain</div>
+                            </div>
+                            <div class="liquid-glass-pill rounded-xl p-3">
+                                <div class="text-xs sm:text-sm font-extrabold text-[#C084FC]">Fast Respon</div>
+                                <div class="text-[11px] text-purple-200/65 mt-0.5">Proses Terjadwal</div>
+                            </div>
+                            <div class="liquid-glass-pill rounded-xl p-3">
+                                <div class="text-xs sm:text-sm font-extrabold text-[#C084FC]">Revisi Terarah</div>
+                                <div class="text-[11px] text-purple-200/65 mt-0.5">Hasil Maksimal</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Liquid Glass Brand Showcase Card -->
+                    <div class="lg:col-span-5">
+                        <div class="liquid-glass-card rounded-3xl p-5 sm:p-6 relative overflow-hidden">
+                            <!-- Ambient Inner Purple Glow -->
+                            <div class="absolute -top-12 -right-12 w-44 h-44 rounded-full bg-[#A855F7]/25 blur-2xl pointer-events-none"></div>
+                            <div class="absolute -bottom-10 -left-10 w-36 h-36 rounded-full bg-[#7C3AED]/20 blur-2xl pointer-events-none"></div>
+
+                            <!-- Decorative Vinyl Rings -->
+                            <div class="absolute right-3 top-3 w-36 h-36 rounded-full border border-purple-400/15 flex items-center justify-center pointer-events-none">
+                                <div class="w-24 h-24 rounded-full border border-purple-400/15 flex items-center justify-center">
+                                    <div class="w-10 h-10 rounded-full border border-purple-300/20"></div>
+                                </div>
+                            </div>
+
+                            <!-- Top Row: Official Logo + Pure CSS Equalizer Bars -->
+                            <div class="flex items-center gap-4 mb-5 relative z-10">
+                                <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl p-[2px] bg-gradient-to-br from-[#C084FC] via-[#8B5CF6] to-purple-950 shadow-[0_0_25px_rgba(168,85,247,0.45)] shrink-0">
+                                    <div class="w-full h-full rounded-[14px] bg-[#09070F] overflow-hidden flex items-center justify-center">
+                                        <img
+                                            src="https://cdn.zass.in/Gt4MrVdci8.jpg"
+                                            alt="JIKZYY REMIX Logo"
+                                            class="w-full h-full object-cover"
+                                            onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                                        >
+                                        <div class="hidden w-full h-full flex items-center justify-center text-[#C084FC]">
+                                            <i data-lucide="disc-3" class="w-9 h-9"></i>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Purely Visual Equalizer Bars (No Audio) -->
+                                <div class="flex-1 flex items-end justify-between gap-1.5 h-16 sm:h-20 px-1">
+                                    <div class="w-full bg-gradient-to-t from-[#7C3AED] to-[#C084FC] rounded-t-sm h-6 eq-bar shadow-[0_0_10px_rgba(168,85,247,0.4)]" style="animation-delay: 0.1s"></div>
+                                    <div class="w-full bg-gradient-to-t from-[#7C3AED] to-[#C084FC] rounded-t-sm h-11 eq-bar shadow-[0_0_10px_rgba(168,85,247,0.4)]" style="animation-delay: 0.35s"></div>
+                                    <div class="w-full bg-gradient-to-t from-[#7C3AED] to-[#E9D5FF] rounded-t-sm h-16 eq-bar shadow-[0_0_12px_rgba(192,132,252,0.5)]" style="animation-delay: 0.2s"></div>
+                                    <div class="w-full bg-gradient-to-t from-[#8B5CF6] to-[#C084FC] rounded-t-sm h-20 eq-bar shadow-[0_0_14px_rgba(192,132,252,0.6)]" style="animation-delay: 0.5s"></div>
+                                    <div class="w-full bg-gradient-to-t from-[#7C3AED] to-[#C084FC] rounded-t-sm h-12 eq-bar shadow-[0_0_10px_rgba(168,85,247,0.4)]" style="animation-delay: 0.4s"></div>
+                                    <div class="w-full bg-gradient-to-t from-[#7C3AED] to-[#C084FC] rounded-t-sm h-8 eq-bar shadow-[0_0_10px_rgba(168,85,247,0.4)]" style="animation-delay: 0.15s"></div>
+                                    <div class="w-full bg-gradient-to-t from-[#8B5CF6] to-[#E9D5FF] rounded-t-sm h-14 eq-bar shadow-[0_0_12px_rgba(192,132,252,0.5)]" style="animation-delay: 0.6s"></div>
+                                    <div class="w-full bg-gradient-to-t from-[#7C3AED] to-[#C084FC] rounded-t-sm h-18 eq-bar shadow-[0_0_12px_rgba(168,85,247,0.4)]" style="animation-delay: 0.25s"></div>
+                                    <div class="w-full bg-gradient-to-t from-[#8B5CF6] to-[#C084FC] rounded-t-sm h-20 eq-bar shadow-[0_0_14px_rgba(192,132,252,0.6)]" style="animation-delay: 0.45s"></div>
+                                    <div class="w-full bg-gradient-to-t from-[#7C3AED] to-[#C084FC] rounded-t-sm h-10 eq-bar shadow-[0_0_10px_rgba(168,85,247,0.4)]" style="animation-delay: 0.3s"></div>
+                                </div>
+                            </div>
+
+                            <!-- Bottom Row: Brand Identity & Permanent Badge -->
+                            <div class="flex items-end justify-between gap-3 pt-3.5 border-t border-purple-400/20 relative z-10">
+                                <div>
+                                    <div class="font-display text-lg sm:text-xl font-extrabold tracking-widest text-white">JIKZYY REMIX</div>
+                                    <div class="text-[10px] sm:text-[11px] font-semibold tracking-[0.14em] text-purple-200/75 mt-0.5">
+                                        WE CREATE SOUND & VISUAL YOU IMAGINE
+                                    </div>
+                                </div>
+                                <div class="neon-purple-btn text-white text-[11px] font-extrabold px-3 py-1.5 rounded-full flex items-center gap-1.5 shrink-0">
+                                    <i data-lucide="badge-check" class="w-3.5 h-3.5 text-purple-100"></i>
+                                    <span>Official Store V2</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- STICKY CATEGORY FILTER BAR (LIQUID GLASS) -->
+        <section id="katalog" class="sticky top-16 z-30 liquid-glass border-x-0 py-3">
+            <div class="max-w-6xl mx-auto px-3.5 sm:px-6">
+                <div id="categoryContainer" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5">
+                    <!-- Rendered via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- CATALOG SECTION (STRICTLY 3 ETALASE) -->
+        <section class="max-w-6xl mx-auto px-3.5 sm:px-6 py-7">
+            <div class="flex items-center justify-between mb-5">
+                <div>
+                    <h2 class="font-display text-base sm:text-xl font-extrabold text-white flex items-center gap-2.5">
+                        <span class="w-1.5 h-5 bg-gradient-to-b from-[#C084FC] to-[#7C3AED] rounded-full shadow-[0_0_12px_#A855F7]"></span>
+                        <span id="catalogTitle">Etalase Layanan Resmi</span>
+                    </h2>
+                    <p class="text-xs text-purple-200/65 mt-0.5">Pilih layanan, tentukan paket harga di form order, dan kirim otomatis ke WhatsApp</p>
+                </div>
+                <span id="productCountLabel" class="liquid-glass-pill text-xs font-bold text-[#C084FC] px-3 py-1 rounded-lg shrink-0">
+                    3 Etalase
+                </span>
+            </div>
+
+            <!-- 3-Column Responsive Grid -->
+            <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                <!-- Rendered via JS -->
+            </div>
+
+            <!-- Empty Search State -->
+            <div id="emptyState" class="hidden liquid-glass-card rounded-2xl text-center py-14 px-4 mt-2">
+                <div class="w-14 h-14 liquid-glass-pill text-[#C084FC] rounded-full flex items-center justify-center mx-auto mb-3">
+                    <i data-lucide="search-x" class="w-6 h-6"></i>
+                </div>
+                <h3 class="font-bold text-white text-sm sm:text-base">Etalase tidak ditemukan</h3>
+                <p class="text-xs text-purple-200/65 mt-1">Coba kata kunci lain atau tampilkan semua etalase.</p>
+                <button onclick="resetFilters()" class="mt-4 neon-purple-btn text-white text-xs font-bold px-5 py-2.5 rounded-xl">
+                    Tampilkan Semua Etalase
+                </button>
+            </div>
+        </section>
+
+        <!-- ORDER FLOW GUIDE (LIQUID GLASS PANEL) -->
+        <section class="max-w-6xl mx-auto px-3.5 sm:px-6 pb-8">
+            <div class="liquid-glass-card rounded-2xl p-5 sm:p-6">
+                <h3 class="font-display font-extrabold text-white text-sm sm:text-base mb-4 flex items-center gap-2">
+                    <i data-lucide="sparkles" class="w-4 h-4 text-[#C084FC]"></i>
+                    <span>Alur Pemesanan Otomatis WhatsApp</span>
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 text-xs">
+                    <div class="liquid-glass-pill rounded-xl p-3.5 flex items-start gap-3">
+                        <span class="w-6 h-6 rounded-full neon-purple-btn text-white font-extrabold flex items-center justify-center shrink-0">1</span>
+                        <div>
+                            <div class="font-bold text-white">Pilih Etalase</div>
+                            <div class="text-purple-200/70 mt-0.5">Klik <strong class="text-[#C084FC]">Beli Sekarang</strong> pada FLM Project, Inisial Remix, atau Paid Design.</div>
+                        </div>
+                    </div>
+                    <div class="liquid-glass-pill rounded-xl p-3.5 flex items-start gap-3">
+                        <span class="w-6 h-6 rounded-full neon-purple-btn text-white font-extrabold flex items-center justify-center shrink-0">2</span>
+                        <div>
+                            <div class="font-bold text-white">Isi Form & Pilih Paket</div>
+                            <div class="text-purple-200/70 mt-0.5">Pilih varian harga, masukkan nama, nomor WA, detail request, dan metode bayar.</div>
+                        </div>
+                    </div>
+                    <div class="liquid-glass-pill rounded-xl p-3.5 flex items-start gap-3">
+                        <span class="w-6 h-6 rounded-full neon-purple-btn text-white font-extrabold flex items-center justify-center shrink-0">3</span>
+                        <div>
+                            <div class="font-bold text-white">Terkirim ke WhatsApp</div>
+                            <div class="text-purple-200/70 mt-0.5">Format order otomatis disusun dan langsung diarahkan ke WhatsApp Admin.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FIXED BOTTOM NAVIGATION BAR (LIQUID GLASS - MOBILE) -->
+    <nav class="fixed bottom-0 left-0 right-0 z-40 liquid-glass border-x-0 border-b-0 md:hidden">
+        <div class="grid grid-cols-4 h-16">
+            <button onclick="navTo('beranda')" id="nav-beranda" class="nav-btn flex flex-col items-center justify-center gap-1 text-[#C084FC] font-bold">
+                <i data-lucide="home" class="w-5 h-5"></i>
+                <span class="text-[11px]">Beranda</span>
+            </button>
+            <button onclick="navTo('katalog')" id="nav-etalase" class="nav-btn flex flex-col items-center justify-center gap-1 text-purple-200/65 hover:text-[#C084FC] transition">
+                <i data-lucide="layout-grid" class="w-5 h-5"></i>
+                <span class="text-[11px]">Etalase</span>
+            </button>
+            <button onclick="openFavoritesModal()" id="nav-favorit" class="nav-btn relative flex flex-col items-center justify-center gap-1 text-purple-200/65 hover:text-[#C084FC] transition">
+                <div class="relative">
+                    <i data-lucide="heart" class="w-5 h-5"></i>
+                    <span id="bottomFavBadge" class="hidden absolute -top-1.5 -right-2.5 min-w-[16px] h-4 px-1 rounded-full bg-[#A855F7] text-white text-[10px] font-bold flex items-center justify-center shadow-[0_0_8px_#A855F7]">0</span>
+                </div>
+                <span class="text-[11px]">Favorit</span>
+            </button>
+            <button onclick="openCartDrawer()" id="nav-keranjang" class="nav-btn relative flex flex-col items-center justify-center gap-1 text-purple-200/65 hover:text-[#C084FC] transition">
+                <div class="relative">
+                    <i data-lucide="shopping-cart" class="w-5 h-5"></i>
+                    <span id="bottomCartBadge" class="hidden absolute -top-1.5 -right-2.5 min-w-[16px] h-4 px-1 rounded-full bg-[#A855F7] text-white text-[10px] font-bold flex items-center justify-center shadow-[0_0_8px_#A855F7]">0</span>
+                </div>
+                <span class="text-[11px]">Keranjang</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- MODAL 1: LIQUID GLASS ORDER FORM -> AUTOMATIC WHATSAPP (6281326669116) -->
+    <div id="orderModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="liquid-glass-modal w-full max-w-lg rounded-t-3xl sm:rounded-3xl max-h-[92vh] flex flex-col overflow-hidden">
+            <!-- Modal Header -->
+            <div class="px-5 py-4 border-b border-purple-400/20 flex items-center justify-between shrink-0 bg-purple-950/30">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl neon-purple-btn flex items-center justify-center text-white">
+                        <i data-lucide="file-text" class="w-4 h-4"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-display font-extrabold text-white text-sm sm:text-base leading-tight">Form Pemesanan Layanan</h3>
+                        <p class="text-[11px] text-purple-200/75">Otomatis diteruskan ke WhatsApp Admin</p>
+                    </div>
+                </div>
+                <button onclick="closeModal('orderModal')" class="w-8 h-8 rounded-full liquid-glass-pill hover:border-[#C084FC] flex items-center justify-center text-purple-100 transition" aria-label="Tutup form">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <!-- Form Body -->
+            <form id="orderForm" onsubmit="submitOrderToWA(event)" class="p-5 overflow-y-auto space-y-4 text-sm">
+
+                <!-- Item Summary & Tier Selector -->
+                <div class="liquid-glass-pill rounded-2xl p-3.5 space-y-2.5">
+                    <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-[#C084FC]">
+                        <span>Ringkasan Pesanan</span>
+                        <span id="orderItemCountBadge" class="bg-[#8B5CF6]/30 border border-[#C084FC]/40 text-white px-2.5 py-0.5 rounded-full text-[10px]">1 Item</span>
+                    </div>
+
+                    <div id="orderItemsSummary" class="space-y-2.5 text-xs">
+                        <!-- Rendered dynamically via JS with tier selectors if applicable -->
+                    </div>
+
+                    <div class="border-t border-purple-400/20 pt-2.5 flex items-center justify-between">
+                        <span class="font-bold text-purple-200/80 text-xs">Total Pembayaran:</span>
+                        <span id="orderTotalAmount" class="font-display font-extrabold text-base sm:text-lg text-[#C084FC] text-neon-glow">Rp 0</span>
+                    </div>
+                </div>
+
+                <!-- 1. Nama Pembeli -->
+                <div>
+                    <label for="buyerName" class="block text-xs font-bold text-purple-100 mb-1.5">
+                        Nama Pembeli <span class="text-[#C084FC]">*</span>
+                    </label>
+                    <input
+                        type="text"
+                        id="buyerName"
+                        required
+                        placeholder="Masukkan nama Anda / nama DJ / brand"
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.06] border border-purple-400/25 text-white placeholder-purple-200/40 focus:border-[#C084FC] focus:bg-white/[0.1] outline-none text-xs sm:text-sm transition"
+                    >
+                </div>
+
+                <!-- 2. Nomor WhatsApp Pembeli -->
+                <div>
+                    <label for="buyerPhone" class="block text-xs font-bold text-purple-100 mb-1.5">
+                        Nomor WhatsApp Pembeli <span class="text-[#C084FC]">*</span>
+                    </label>
+                    <input
+                        type="tel"
+                        id="buyerPhone"
+                        required
+                        placeholder="Contoh: 081234567890"
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.06] border border-purple-400/25 text-white placeholder-purple-200/40 focus:border-[#C084FC] focus:bg-white/[0.1] outline-none text-xs sm:text-sm transition"
+                    >
+                </div>
+
+                <!-- 3. Detail Request / Judul Lagu / Teks Inisial / Konsep Desain -->
+                <div>
+                    <label for="orderRequestDetail" class="block text-xs font-bold text-purple-100 mb-1.5">
+                        Detail Request / Judul Lagu / Teks Inisial / Konsep Desain <span class="text-[#C084FC]">*</span>
+                    </label>
+                    <textarea
+                        id="orderRequestDetail"
+                        rows="3"
+                        required
+                        placeholder="Tuliskan detail pesanan Anda (misal: style FLM Project, teks inisial DJ, atau konsep warna & tulisan untuk Paid Design)..."
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.06] border border-purple-400/25 text-white placeholder-purple-200/40 focus:border-[#C084FC] focus:bg-white/[0.1] outline-none text-xs sm:text-sm transition"
+                    ></textarea>
+                </div>
+
+                <!-- 4. Metode Pembayaran -->
+                <div>
+                    <label for="paymentMethodSelect" class="block text-xs font-bold text-purple-100 mb-1.5">
+                        Metode Pembayaran <span class="text-[#C084FC]">*</span>
+                    </label>
+                    <div class="relative">
+                        <select
+                            id="paymentMethodSelect"
+                            required
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-[#120C24] border border-purple-400/30 text-white focus:border-[#C084FC] outline-none text-xs sm:text-sm appearance-none cursor-pointer"
+                        >
+                            <option value="QRIS All Payment">QRIS All Payment</option>
+                            <option value="DANA">DANA</option>
+                            <option value="GoPay">GoPay</option>
+                            <option value="OVO">OVO</option>
+                            <option value="Transfer Bank">Transfer Bank</option>
+                        </select>
+                        <i data-lucide="chevron-down" class="w-4 h-4 text-[#C084FC] absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="pt-1">
+                    <button type="submit" class="w-full py-3.5 px-4 neon-purple-btn text-white font-extrabold rounded-xl flex items-center justify-center gap-2 text-xs sm:text-sm active:scale-98">
+                        <i data-lucide="send" class="w-4 h-4"></i>
+                        <span>Kirim Pesanan ke WhatsApp</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 2: LIQUID GLASS DETAIL MODAL -->
+    <div id="detailModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="liquid-glass-modal w-full max-w-md rounded-t-3xl sm:rounded-3xl overflow-hidden">
+            <div id="detailBanner" class="h-36 p-5 flex flex-col justify-between relative text-white border-b border-purple-400/20">
+                <div class="flex justify-between items-start relative z-10">
+                    <span id="detailBadge" class="liquid-glass-pill text-[#C084FC] text-[10px] font-extrabold px-2.5 py-1 rounded-md tracking-wider uppercase">PROJECT STUDIO</span>
+                    <button onclick="closeModal('detailModal')" class="w-8 h-8 rounded-full liquid-glass-pill hover:border-[#C084FC] flex items-center justify-center text-white" aria-label="Tutup detail">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+                <div class="relative z-10">
+                    <span id="detailCategoryTag" class="text-[11px] uppercase tracking-wider text-purple-200/80 font-semibold">FLM Project</span>
+                    <h3 id="detailTitle" class="font-display text-xl font-extrabold text-white leading-tight">FLM Project</h3>
+                </div>
+            </div>
+
+            <div class="p-5 space-y-4">
+                <div class="flex items-center justify-between border-b border-purple-400/20 pb-3.5">
+                    <div>
+                        <div class="text-[11px] text-purple-200/65">Tarif Layanan</div>
+                        <div id="detailPrice" class="font-display text-lg sm:text-xl font-extrabold text-[#C084FC] text-neon-glow">Rp 70.000 - Rp 80.000</div>
+                    </div>
+                    <div class="text-right text-xs">
+                        <div class="font-bold text-white flex items-center justify-end gap-1">
+                            <i data-lucide="shield-check" class="w-3.5 h-3.5 text-[#C084FC]"></i>
+                            <span>Original Store</span>
+                        </div>
+                        <div id="detailTagsSummary" class="text-purple-200/70 text-[11px] mt-0.5">Full Sample & Preset</div>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="text-xs font-extrabold text-white uppercase tracking-wider mb-1.5">Deskripsi & Kelengkapan:</h4>
+                    <p id="detailDesc" class="text-xs text-purple-100/75 leading-relaxed"></p>
+                    <ul id="detailSpecs" class="mt-3 space-y-2 text-xs text-purple-100/85">
+                        <!-- Rendered via JS -->
+                    </ul>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2.5 pt-2">
+                    <button id="detailAddToCartBtn" class="py-3 px-3 rounded-xl liquid-glass-pill hover:border-[#C084FC] text-white font-bold text-xs flex items-center justify-center gap-1.5 transition">
+                        <i data-lucide="shopping-cart" class="w-4 h-4 text-[#C084FC]"></i>
+                        <span>+ Keranjang</span>
+                    </button>
+                    <button id="detailBuyNowBtn" class="py-3 px-3 rounded-xl neon-purple-btn text-white font-extrabold text-xs flex items-center justify-center gap-1.5">
+                        <i data-lucide="zap" class="w-4 h-4"></i>
+                        <span>Beli Sekarang</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 3: LIQUID GLASS CART DRAWER -->
+    <div id="cartModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex justify-end">
+        <div class="liquid-glass-modal w-full max-w-md h-full flex flex-col border-y-0 border-r-0 rounded-none sm:rounded-l-3xl">
+            <div class="px-5 py-4 border-b border-purple-400/20 flex items-center justify-between shrink-0 bg-purple-950/30">
+                <div class="flex items-center gap-2.5">
+                    <i data-lucide="shopping-cart" class="w-5 h-5 text-[#C084FC]"></i>
+                    <h3 class="font-display font-extrabold text-white text-base">Keranjang Etalase</h3>
+                </div>
+                <button onclick="closeModal('cartModal')" class="w-8 h-8 rounded-full liquid-glass-pill hover:border-[#C084FC] flex items-center justify-center text-white" aria-label="Tutup keranjang">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-4 space-y-3">
+                <!-- Rendered via JS -->
+            </div>
+
+            <div id="cartFooter" class="p-4 border-t border-purple-400/20 bg-purple-950/25 space-y-3 shrink-0">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-semibold text-purple-200/75">Estimasi Total</span>
+                    <span id="cartTotalPrice" class="font-display text-lg font-extrabold text-[#C084FC] text-neon-glow">Rp 0</span>
+                </div>
+                <button onclick="checkoutFromCart()" class="w-full py-3.5 neon-purple-btn text-white font-extrabold rounded-xl text-xs sm:text-sm flex items-center justify-center gap-2">
+                    <span>Lanjut Isi Form Order</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 4: LIQUID GLASS FAVORITES DRAWER/MODAL -->
+    <div id="favoritesModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="liquid-glass-modal w-full max-w-md rounded-t-3xl sm:rounded-3xl max-h-[85vh] flex flex-col overflow-hidden">
+            <div class="px-5 py-4 border-b border-purple-400/20 flex items-center justify-between shrink-0 bg-purple-950/30">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="heart" class="w-5 h-5 text-[#C084FC] fill-[#C084FC]"></i>
+                    <h3 class="font-display font-extrabold text-white text-base">Etalase Favorit</h3>
+                </div>
+                <button onclick="closeModal('favoritesModal')" class="w-8 h-8 rounded-full liquid-glass-pill hover:border-[#C084FC] flex items-center justify-center text-white" aria-label="Tutup favorit">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <div id="favoritesContainer" class="p-4 overflow-y-auto space-y-3 flex-1">
+                <!-- Rendered via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION (LIQUID GLASS) -->
+    <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 liquid-glass-pill text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-[0_0_25px_rgba(168,85,247,0.45)] flex items-center gap-2 opacity-0 pointer-events-none transition-all duration-300">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-[#C084FC]"></i>
+        <span id="toastMessage">Berhasil ditambahkan!</span>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // =========================================================================
+        // 1. KONFIGURASI WHATSAPP & IDENTITAS TOKO
+        // =========================================================================
+        const WHATSAPP_NUMBER = "6281326669116";
+        const BRAND_NAME = "JIKZYY REMIX";
+
+        // =========================================================================
+        // 2. DATA 3 ETALASE UTAMA (STRICTLY 3 PRODUCTS ONLY - NO "TERJUAL" STATS)
+        // =========================================================================
+        const SERVICES = [
+            {
+                id: "flm-project",
+                title: "FLM Project",
+                category: "FLM Project",
+                badge: "PROJECT STUDIO",
+                priceDisplay: "Rp 70.000 - Rp 80.000",
+                defaultPrice: 70000,
+                tiers: [
+                    { label: "Paket Standar — Rp 70.000", price: 70000 },
+                    { label: "Paket Full Lengkap — Rp 80.000", price: 80000 }
+                ],
+                iconName: "sliders",
+                cardGradient: "from-[#1B1035] via-[#2E1065] to-[#09070F]",
+                description: "File project FL Studio Mobile (FLM) siap pakai dengan struktur rapi, preset mixing bersih, dan sample lengkap untuk kebutuhan produksi remix.",
+                permanentTags: ["Full Sample & Preset", "Siap Edit di FLM"],
+                specs: [
+                    "File mentahan project .flm siap dibuka di FL Studio Mobile",
+                    "Preset mixing vokal, bass, dan lead tertata rapi per channel",
+                    "Sudah termasuk paket sample drum & FX pendukung lengkap",
+                    "Pilih Paket Standar (Rp 70.000) atau Full Lengkap (Rp 80.000)"
+                ]
+            },
+            {
+                id: "inisial-remix",
+                title: "Inisial Remix",
+                category: "Inisial Remix",
+                badge: "VOICE TAG DJ",
+                priceDisplay: "Rp 25.000",
+                defaultPrice: 25000,
+                tiers: [
+                    { label: "Voice Tag DJ Eksklusif — Rp 25.000", price: 25000 }
+                ],
+                iconName: "mic",
+                cardGradient: "from-[#1E143B] via-[#3B0764] to-[#09070F]",
+                description: "Pembuatan voice tag / inisial nama DJ eksklusif dengan karakter vokal jernih dan efek transisi siap tempel di intro maupun drop lagu.",
+                permanentTags: ["Audio Jernih (WAV/MP3)", "Bebas Request Kata"],
+                specs: [
+                    "Rekaman vocal tag jernih dengan efek studio & transisi modern",
+                    "Format master WAV & MP3 siap ditempel pada intro atau drop",
+                    "Bebas request nama DJ, producer, maupun slogan khas",
+                    "Tarif tetap Rp 25.000 siap pakai"
+                ]
+            },
+            {
+                id: "paid-design",
+                title: "Paid Design",
+                category: "Paid Design",
+                badge: "CUSTOM VISUAL",
+                priceDisplay: "Rp 35.000 - Rp 50.000",
+                defaultPrice: 35000,
+                tiers: [
+                    { label: "Paket Basic — Rp 35.000", price: 35000 },
+                    { label: "Paket Premium Detail — Rp 50.000", price: 50000 }
+                ],
+                iconName: "pen-tool",
+                cardGradient: "from-[#22123F] via-[#4C1D95] to-[#09070F]",
+                description: "Jasa desain grafis custom untuk logo brand, cover art lagu, poster event, hingga identitas visual tim/marga dengan resolusi tinggi.",
+                permanentTags: ["Resolusi HD / PNG", "Revisi Terarah"],
+                specs: [
+                    "Custom desain Logo DJ, Cover Art Lagu, Poster & Identitas Tim",
+                    "Hasil akhir resolusi tinggi (HD / PNG Transparan) tajam",
+                    "Konsep warna dan tipografi menyesuaikan permintaan",
+                    "Pilih Paket Basic (Rp 35.000) atau Premium Detail (Rp 50.000)"
+                ]
+            }
+        ];
+
+        const CATEGORIES = ["Semua", "FLM Project", "Inisial Remix", "Paid Design"];
+
+        // =========================================================================
+        // 3. STATE APLIKASI
+        // =========================================================================
+        let activeCategory = "Semua";
+        let searchQuery = "";
+        let cart = JSON.parse(localStorage.getItem("jikzyy_dark_liquid_cart")) || [];
+        let favorites = JSON.parse(localStorage.getItem("jikzyy_dark_liquid_favs")) || [];
+        let currentOrderItems = [];
+
+        // =========================================================================
+        // 4. UTILITAS
+        // =========================================================================
+        function formatRupiah(amount) {
+            return "Rp " + Number(amount).toLocaleString("id-ID");
+        }
+
+        function refreshIcons() {
+            if (window.lucide) {
+                lucide.createIcons();
+            }
+        }
+
+        function saveState() {
+            localStorage.setItem("jikzyy_dark_liquid_cart", JSON.stringify(cart));
+            localStorage.setItem("jikzyy_dark_liquid_favs", JSON.stringify(favorites));
+            updateBadges();
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById("toast");
+            document.getElementById("toastMessage").textContent = msg;
+            toast.classList.remove("opacity-0", "pointer-events-none");
+            toast.classList.add("opacity-100");
+            clearTimeout(window.toastTimer);
+            window.toastTimer = setTimeout(() => {
+                toast.classList.add("opacity-0", "pointer-events-none");
+                toast.classList.remove("opacity-100");
+            }, 2300);
+        }
+
+        function updateBadges() {
+            const totalQty = cart.reduce((acc, item) => acc + item.qty, 0);
+            const headerCartBadge = document.getElementById("headerCartBadge");
+            const bottomCartBadge = document.getElementById("bottomCartBadge");
+            const bottomFavBadge = document.getElementById("bottomFavBadge");
+
+            headerCartBadge.textContent = totalQty;
+
+            if (totalQty > 0) {
+                bottomCartBadge.textContent = totalQty;
+                bottomCartBadge.classList.remove("hidden");
+            } else {
+                bottomCartBadge.classList.add("hidden");
+            }
+
+            if (favorites.length > 0) {
+                bottomFavBadge.textContent = favorites.length;
+                bottomFavBadge.classList.remove("hidden");
+            } else {
+                bottomFavBadge.classList.add("hidden");
+            }
+        }
+
+        // =========================================================================
+        // 5. RENDER KATEGORI & 3 ETALASE CARDS (LIQUID GLASS)
+        // =========================================================================
+        function renderCategories() {
+            const container = document.getElementById("categoryContainer");
+            container.innerHTML = CATEGORIES.map(cat => {
+                const isActive = activeCategory === cat;
+                return `
+                    <button
+                        onclick="selectCategory('${cat}')"
+                        class="px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap transition shrink-0 ${
+                            isActive
+                            ? 'neon-purple-btn text-white'
+                            : 'liquid-glass-pill text-purple-200/80 hover:text-white hover:border-[#C084FC]/50'
+                        }">
+                        ${cat}
+                    </button>
+                `;
+            }).join("");
+        }
+
+        function selectCategory(cat) {
+            activeCategory = cat;
+            document.getElementById("catalogTitle").textContent =
+                cat === "Semua" ? "Etalase Layanan Resmi" : `Etalase: ${cat}`;
+            renderCategories();
+            renderProducts();
+        }
+
+        function renderProducts() {
+            const grid = document.getElementById("productGrid");
+            const emptyState = document.getElementById("emptyState");
+            const countLabel = document.getElementById("productCountLabel");
+
+            const filtered = SERVICES.filter(item => {
+                const matchCategory = activeCategory === "Semua" || item.category === activeCategory;
+                const q = searchQuery.toLowerCase().trim();
+                const matchSearch =
+                    !q ||
+                    item.title.toLowerCase().includes(q) ||
+                    item.category.toLowerCase().includes(q) ||
+                    item.description.toLowerCase().includes(q);
+                return matchCategory && matchSearch;
+            });
+
+            countLabel.textContent = `${filtered.length} Etalase`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = "";
+                emptyState.classList.remove("hidden");
+                refreshIcons();
+                return;
+            }
+
+            emptyState.classList.add("hidden");
+
+            grid.innerHTML = filtered.map(item => {
+                const isFav = favorites.includes(item.id);
+                return `
+                    <article class="liquid-glass-card rounded-3xl overflow-hidden flex flex-col justify-between group">
+                        <div>
+                            <!-- Top Visual Glass Header -->
+                            <div onclick="openDetailModal('${item.id}')" class="cursor-pointer relative h-40 bg-gradient-to-br ${item.cardGradient} p-4 flex flex-col justify-between overflow-hidden border-b border-purple-400/20">
+                                <!-- Specular Glow Orb -->
+                                <div class="absolute -right-8 -top-8 w-32 h-32 rounded-full bg-[#A855F7]/25 blur-2xl pointer-events-none"></div>
+
+                                <span class="self-start liquid-glass-pill text-[#C084FC] text-[10px] font-extrabold px-2.5 py-1 rounded-md tracking-wider uppercase relative z-10">
+                                    ${item.badge}
+                                </span>
+
+                                <i data-lucide="${item.iconName}" class="w-16 h-16 absolute right-3.5 bottom-3 text-purple-300/15 group-hover:text-purple-300/25 group-hover:scale-110 transition duration-500 pointer-events-none"></i>
+
+                                <div class="relative z-10">
+                                    <span class="text-[11px] font-semibold text-purple-200/75 uppercase tracking-wider block">${item.category}</span>
+                                    <h3 class="font-display text-white font-extrabold text-xl tracking-tight">
+                                        ${item.title}
+                                    </h3>
+                                </div>
+                            </div>
+
+                            <!-- Card Content -->
+                            <div class="p-4 sm:p-5">
+                                <div class="font-display text-transparent bg-clip-text bg-gradient-to-r from-[#E9D5FF] via-[#C084FC] to-[#A855F7] font-extrabold text-lg sm:text-xl text-neon-glow">
+                                    ${item.priceDisplay}
+                                </div>
+
+                                <p class="text-xs text-purple-100/75 leading-relaxed mt-2">
+                                    ${item.description}
+                                </p>
+
+                                <!-- Permanent Tags (NO "terjual" stats) -->
+                                <div class="mt-3.5 liquid-glass-pill rounded-xl px-3 py-2 text-[11px] font-semibold text-purple-200 flex items-center gap-1.5">
+                                    <i data-lucide="sparkles" class="w-3.5 h-3.5 text-[#C084FC] shrink-0"></i>
+                                    <span class="truncate">${item.permanentTags[0]} • ${item.permanentTags[1]}</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card Actions -->
+                        <div class="px-4 sm:px-5 pb-5 space-y-2.5">
+                            <div class="grid grid-cols-2 gap-2">
+                                <button
+                                    onclick="toggleFavorite('${item.id}')"
+                                    class="py-2 px-3 rounded-xl liquid-glass-pill text-xs font-semibold flex items-center justify-center gap-1.5 transition ${
+                                        isFav
+                                        ? 'border-[#C084FC] text-[#C084FC] bg-[#8B5CF6]/20'
+                                        : 'text-purple-200/80 hover:text-white hover:border-[#C084FC]/50'
+                                    }">
+                                    <i data-lucide="heart" class="w-3.5 h-3.5 ${isFav ? 'fill-[#C084FC]' : ''}"></i>
+                                    <span>Favorit</span>
+                                </button>
+                                <button
+                                    onclick="openDetailModal('${item.id}')"
+                                    class="py-2 px-3 rounded-xl liquid-glass-pill text-purple-200/80 hover:text-white hover:border-[#C084FC]/50 text-xs font-semibold flex items-center justify-center gap-1.5 transition">
+                                    <i data-lucide="info" class="w-3.5 h-3.5 text-[#C084FC]"></i>
+                                    <span>Detail</span>
+                                </button>
+                            </div>
+
+                            <div class="grid grid-cols-5 gap-2">
+                                <button
+                                    onclick="addToCart('${item.id}')"
+                                    class="col-span-2 py-2.5 px-2 rounded-xl liquid-glass-pill hover:border-[#C084FC] text-[#C084FC] hover:text-white text-xs font-bold flex items-center justify-center gap-1 transition active:scale-95">
+                                    <i data-lucide="shopping-cart" class="w-3.5 h-3.5"></i>
+                                    <span>+ Keranjang</span>
+                                </button>
+                                <button
+                                    onclick="buyNowSingle('${item.id}')"
+                                    class="col-span-3 py-2.5 px-3 rounded-xl neon-purple-btn text-white text-xs font-extrabold flex items-center justify-center gap-1.5 active:scale-95">
+                                    <i data-lucide="zap" class="w-3.5 h-3.5"></i>
+                                    <span>Beli Sekarang</span>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join("");
+
+            refreshIcons();
+        }
+
+        // =========================================================================
+        // 6. REAL-TIME SEARCH
+        // =========================================================================
+        const searchInput = document.getElementById("searchInput");
+        const clearSearchBtn = document.getElementById("clearSearchBtn");
+
+        searchInput.addEventListener("input", (e) => {
+            searchQuery = e.target.value;
+            clearSearchBtn.classList.toggle("hidden", !searchQuery);
+            renderProducts();
+        });
+
+        clearSearchBtn.addEventListener("click", () => {
+            searchInput.value = "";
+            searchQuery = "";
+            clearSearchBtn.classList.add("hidden");
+            renderProducts();
+        });
+
+        function resetFilters() {
+            searchInput.value = "";
+            searchQuery = "";
+            clearSearchBtn.classList.add("hidden");
+            selectCategory("Semua");
+        }
+
+        // =========================================================================
+        // 7. FAVORIT & KERANJANG
+        // =========================================================================
+        function toggleFavorite(serviceId) {
+            const idx = favorites.indexOf(serviceId);
+            if (idx > -1) {
+                favorites.splice(idx, 1);
+                showToast("Dihapus dari Favorit");
+            } else {
+                favorites.push(serviceId);
+                showToast("Disimpan ke Favorit");
+            }
+            saveState();
+            renderProducts();
+            if (!document.getElementById("favoritesModal").classList.contains("hidden")) {
+                renderFavoritesList();
+            }
+        }
+
+        function addToCart(serviceId) {
+            const srv = SERVICES.find(s => s.id === serviceId);
+            if (!srv) return;
+            const existing = cart.find(c => c.id === serviceId);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ id: serviceId, qty: 1, selectedPrice: srv.defaultPrice });
+            }
+            saveState();
+            showToast(`${srv.title} masuk Keranjang`);
+        }
+
+        function updateCartQty(serviceId, delta) {
+            const item = cart.find(c => c.id === serviceId);
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) {
+                cart = cart.filter(c => c.id !== serviceId);
+            }
+            saveState();
+            renderCart();
+        }
+
+        function renderCart() {
+            const container = document.getElementById("cartItemsContainer");
+            const footer = document.getElementById("cartFooter");
+            const totalEl = document.getElementById("cartTotalPrice");
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-16">
+                        <div class="w-16 h-16 liquid-glass-pill text-[#C084FC] rounded-full flex items-center justify-center mx-auto mb-3">
+                            <i data-lucide="shopping-bag" class="w-7 h-7"></i>
+                        </div>
+                        <p class="font-bold text-white text-sm">Keranjang masih kosong</p>
+                        <p class="text-xs text-purple-200/60 mt-1">Tambahkan etalase layanan terlebih dahulu.</p>
+                    </div>
+                `;
+                footer.classList.add("hidden");
+                refreshIcons();
+                return;
+            }
+
+            footer.classList.remove("hidden");
+            let total = 0;
+
+            container.innerHTML = cart.map(cItem => {
+                const srv = SERVICES.find(s => s.id === cItem.id);
+                if (!srv) return "";
+                const unitPrice = cItem.selectedPrice || srv.defaultPrice;
+                total += unitPrice * cItem.qty;
+
+                return `
+                    <div class="liquid-glass-pill p-3.5 rounded-2xl flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <div class="w-11 h-11 rounded-xl bg-gradient-to-br ${srv.cardGradient} border border-purple-400/25 text-[#C084FC] flex items-center justify-center shrink-0">
+                                <i data-lucide="${srv.iconName}" class="w-5 h-5"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <h4 class="font-bold text-white text-xs sm:text-sm truncate">${srv.title}</h4>
+                                <div class="text-[#C084FC] font-extrabold text-xs mt-0.5">${srv.priceDisplay}</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <button onclick="updateCartQty('${srv.id}', -1)" class="w-7 h-7 rounded-lg bg-white/10 hover:bg-white/20 text-white font-bold text-xs flex items-center justify-center">-</button>
+                            <span class="text-xs font-bold text-white w-4 text-center">${cItem.qty}</span>
+                            <button onclick="updateCartQty('${srv.id}', 1)" class="w-7 h-7 rounded-lg neon-purple-btn text-white font-bold text-xs flex items-center justify-center">+</button>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+
+            totalEl.textContent = formatRupiah(total);
+            refreshIcons();
+        }
+
+        function renderFavoritesList() {
+            const container = document.getElementById("favoritesContainer");
+            if (favorites.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12">
+                        <i data-lucide="heart" class="w-10 h-10 text-purple-400/40 mx-auto mb-2"></i>
+                        <p class="font-bold text-white text-sm">Belum ada etalase favorit</p>
+                        <p class="text-xs text-purple-200/60 mt-1">Tekan tombol Favorit pada kartu etalase untuk menyimpan.</p>
+                    </div>
+                `;
+                refreshIcons();
+                return;
+            }
+
+            container.innerHTML = favorites.map(favId => {
+                const srv = SERVICES.find(s => s.id === favId);
+                if (!srv) return "";
+                return `
+                    <div class="liquid-glass-pill p-3.5 rounded-2xl flex items-center justify-between gap-3">
+                        <div class="min-w-0">
+                            <span class="text-[10px] font-bold text-[#C084FC] uppercase">${srv.category}</span>
+                            <h4 class="font-bold text-white text-xs sm:text-sm truncate">${srv.title}</h4>
+                            <div class="text-xs font-extrabold text-purple-200 mt-0.5">${srv.priceDisplay}</div>
+                        </div>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <button onclick="toggleFavorite('${srv.id}')" class="p-2 rounded-lg text-purple-300/60 hover:text-red-400" title="Hapus">
+                                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                            </button>
+                            <button onclick="closeModal('favoritesModal'); buyNowSingle('${srv.id}')" class="px-3.5 py-2 rounded-xl neon-purple-btn text-white text-xs font-bold">
+                                Beli
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+            refreshIcons();
+        }
+
+        // =========================================================================
+        // 8. MODALS & ORDER FORM WITH TIER SELECTOR
+        // =========================================================================
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.add("hidden");
+        }
+
+        function openCartDrawer() {
+            renderCart();
+            document.getElementById("cartModal").classList.remove("hidden");
+        }
+
+        function openFavoritesModal() {
+            renderFavoritesList();
+            document.getElementById("favoritesModal").classList.remove("hidden");
+        }
+
+        function openDetailModal(serviceId) {
+            const srv = SERVICES.find(s => s.id === serviceId);
+            if (!srv) return;
+
+            const banner = document.getElementById("detailBanner");
+            banner.className = `h-36 p-5 flex flex-col justify-between relative text-white border-b border-purple-400/20 bg-gradient-to-br ${srv.cardGradient}`;
+
+            document.getElementById("detailBadge").textContent = srv.badge;
+            document.getElementById("detailCategoryTag").textContent = srv.category;
+            document.getElementById("detailTitle").textContent = srv.title;
+            document.getElementById("detailPrice").textContent = srv.priceDisplay;
+            document.getElementById("detailTagsSummary").textContent = `${srv.permanentTags[0]} • ${srv.permanentTags[1]}`;
+            document.getElementById("detailDesc").textContent = srv.description;
+
+            document.getElementById("detailSpecs").innerHTML = srv.specs.map(spec => `
+                <li class="flex items-start gap-2">
+                    <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-[#C084FC] mt-0.5 shrink-0"></i>
+                    <span>${spec}</span>
+                </li>
+            `).join("");
+
+            document.getElementById("detailAddToCartBtn").onclick = () => {
+                addToCart(srv.id);
+                closeModal("detailModal");
+            };
+
+            document.getElementById("detailBuyNowBtn").onclick = () => {
+                closeModal("detailModal");
+                buyNowSingle(srv.id);
+            };
+
+            document.getElementById("detailModal").classList.remove("hidden");
+            refreshIcons();
+        }
+
+        function buyNowSingle(serviceId) {
+            const srv = SERVICES.find(s => s.id === serviceId);
+            if (!srv) return;
+            currentOrderItems = [{
+                ...srv,
+                qty: 1,
+                selectedPrice: srv.defaultPrice,
+                selectedTierLabel: srv.tiers[0].label
+            }];
+            openOrderFormModal();
+        }
+
+        function checkoutFromCart() {
+            if (cart.length === 0) return;
+            currentOrderItems = cart.map(c => {
+                const srv = SERVICES.find(s => s.id === c.id);
+                if (!srv) return null;
+                const chosenPrice = c.selectedPrice || srv.defaultPrice;
+                const matchedTier = srv.tiers.find(t => t.price === chosenPrice) || srv.tiers[0];
+                return {
+                    ...srv,
+                    qty: c.qty,
+                    selectedPrice: matchedTier.price,
+                    selectedTierLabel: matchedTier.label
+                };
+            }).filter(Boolean);
+            closeModal("cartModal");
+            openOrderFormModal();
+        }
+
+        function updateOrderTier(index, newPrice) {
+            const item = currentOrderItems[index];
+            if (!item) return;
+            const numericPrice = Number(newPrice);
+            const matchedTier = item.tiers.find(t => t.price === numericPrice) || item.tiers[0];
+            item.selectedPrice = matchedTier.price;
+            item.selectedTierLabel = matchedTier.label;
+            recalculateOrderTotal();
+        }
+
+        function recalculateOrderTotal() {
+            const totalEl = document.getElementById("orderTotalAmount");
+            const grandTotal = currentOrderItems.reduce((sum, item) => sum + (item.selectedPrice * item.qty), 0);
+            totalEl.textContent = formatRupiah(grandTotal);
+        }
+
+        function openOrderFormModal() {
+            const summaryContainer = document.getElementById("orderItemsSummary");
+            const countBadge = document.getElementById("orderItemCountBadge");
+
+            const totalQty = currentOrderItems.reduce((sum, item) => sum + item.qty, 0);
+            countBadge.textContent = `${totalQty} Item`;
+
+            summaryContainer.innerHTML = currentOrderItems.map((item, idx) => {
+                const hasMultipleTiers = item.tiers.length > 1;
+                return `
+                    <div class="p-2.5 rounded-xl bg-white/[0.04] border border-purple-400/15 space-y-1.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-bold text-white">${item.title} <span class="text-purple-300/70">(${item.qty}x)</span></span>
+                            <span class="font-extrabold text-[#C084FC]">${formatRupiah(item.selectedPrice * item.qty)}</span>
+                        </div>
+                        ${hasMultipleTiers ? `
+                            <div>
+                                <label class="block text-[10px] text-purple-200/70 mb-1">Pilih Varian Paket Harga:</label>
+                                <select
+                                    onchange="updateOrderTier(${idx}, this.value)"
+                                    class="w-full px-2.5 py-1.5 rounded-lg bg-[#120C24] border border-purple-400/30 text-white text-[11px] font-semibold focus:border-[#C084FC] outline-none"
+                                >
+                                    ${item.tiers.map(t => `
+                                        <option value="${t.price}" ${t.price === item.selectedPrice ? 'selected' : ''}>${t.label}</option>
+                                    `).join("")}
+                                </select>
+                            </div>
+                        ` : `
+                            <div class="text-[11px] text-purple-200/70">${item.selectedTierLabel}</div>
+                        `}
+                    </div>
+                `;
+            }).join("");
+
+            recalculateOrderTotal();
+            document.getElementById("orderModal").classList.remove("hidden");
+            refreshIcons();
+        }
+
+        // =========================================================================
+        // 9. SUBMIT FORM -> AUTOMATIC WHATSAPP REDIRECT (6281326669116)
+        // =========================================================================
+        function submitOrderToWA(e) {
+            e.preventDefault();
+
+            const buyerName = document.getElementById("buyerName").value.trim();
+            const buyerPhone = document.getElementById("buyerPhone").value.trim();
+            const requestDetail = document.getElementById("orderRequestDetail").value.trim();
+            const paymentMethod = document.getElementById("paymentMethodSelect").value;
+
+            let grandTotal = 0;
+            const formattedItems = currentOrderItems.map((item, i) => {
+                const subtotal = item.selectedPrice * item.qty;
+                grandTotal += subtotal;
+                return `${i + 1}. *${item.title}* (${item.qty}x)\n   Varian: ${item.selectedTierLabel}\n   Subtotal: ${formatRupiah(subtotal)}`;
+            }).join("\n");
+
+            const waMessage =
+`Halo Admin *${BRAND_NAME}*, saya ingin memesan layanan berikut:
+
+*DETAIL PESANAN:*
+${formattedItems}
+
+*Total Pembayaran: ${formatRupiah(grandTotal)}*
+
+*DATA PEMBELI:*
+• Nama Pembeli: ${buyerName}
+• Nomor WhatsApp: ${buyerPhone}
+• Detail Request / Judul Lagu / Teks Inisial / Konsep Desain:
+${requestDetail}
+• Metode Pembayaran: ${paymentMethod}
+
+Mohon konfirmasi pesanan saya ya Admin. Terima kasih!`;
+
+            const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waMessage)}`;
+            closeModal("orderModal");
+            window.open(waUrl, "_blank");
+        }
+
+        function openConsultWA() {
+            const msg = encodeURIComponent(`Halo Admin *${BRAND_NAME}*, saya ingin konsultasi mengenai etalase FLM Project / Inisial Remix / Paid Design.`);
+            window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, "_blank");
+        }
+
+        function navTo(sectionId) {
+            document.querySelectorAll(".nav-btn").forEach(btn => {
+                btn.classList.remove("text-[#C084FC]", "font-bold");
+                btn.classList.add("text-purple-200/65");
+            });
+            const targetBtn = document.getElementById(sectionId === "katalog" ? "nav-etalase" : `nav-${sectionId}`);
+            if (targetBtn) {
+                targetBtn.classList.add("text-[#C084FC]", "font-bold");
+                targetBtn.classList.remove("text-purple-200/65");
+            }
+            const section = document.getElementById(sectionId);
+            if (section) section.scrollIntoView({ behavior: "smooth" });
+        }
+
+        // =========================================================================
+        // 10. INITIALIZATION
+        // =========================================================================
+        document.addEventListener("DOMContentLoaded", () => {
+            renderCategories();
+            renderProducts();
+            updateBadges();
+            refreshIcons();
+        });
+    </script>
+</body>
+</html>
